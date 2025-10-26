@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rename Task - <%= filename.replace('.txt', '') %></title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-zinc-900 text-white">
+
+  <div class="max-w-xl mx-auto py-10 px-5">
+    <!-- Back link -->
+    <a href="/" class="text-blue-500 hover:text-blue-400 transition inline-block mb-8">
+      ← Back to Home
+    </a>
+
+    <!-- Card -->
+    <div class="bg-zinc-800 p-8 rounded-xl shadow-md">
+      <h1 class="text-3xl font-semibold mb-6">
+        Rename Task
+      </h1>
+
+      <form action="/edit" method="post" class="space-y-4">
+
+        <!-- Previous Name -->
+        <div>
+          <label class="block mb-2 text-gray-300 text-sm">Current File Name</label>
+          <input 
+            type="text" 
+            name="previous"
+            value="<%= filename %>"
+            readonly
+            class="w-full rounded-md bg-zinc-700 px-4 py-2 outline-none text-gray-400"
+          />
+        </div>
+
+        <!-- New Name -->
+        <div>
+          <label class="block mb-2 text-gray-300 text-sm">New File Name (without .txt)</label>
+          <input 
+            type="text" 
+            name="new"
+            placeholder="Enter new name"
+            required
+            class="w-full rounded-md bg-zinc-700 px-4 py-2 outline-none text-white"
+          />
+        </div>
+
+        <!-- Submit -->
+        <div class="pt-3">
+          <input 
+            type="submit" 
+            value="Update Name"
+            class="bg-yellow-600 hover:bg-yellow-700 px-6 py-2 rounded-md cursor-pointer transition"
+          />
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

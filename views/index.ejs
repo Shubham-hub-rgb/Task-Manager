@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-zinc-900 text-white">
+
+  <!-- Main Container -->
+  <div class="max-w-5xl mx-auto py-10 px-5">
+
+    <!-- Header -->
+    <h1 class="text-4xl font-semibold mb-8 text-center">📝 Task Manager</h1>
+
+    <!-- Create Task Form -->
+    <form action="/create" method="post" class="bg-zinc-800 p-6 rounded-xl shadow-md mb-10">
+      <input 
+        class="block mb-3 w-full rounded-md outline-none px-5 py-2 bg-zinc-700 placeholder-gray-400" 
+        type="text" 
+        placeholder="Task Title..." 
+        name="title" 
+        required
+      />
+      <textarea 
+        class="block w-full rounded-md outline-none px-5 py-2 resize-none bg-zinc-700 placeholder-gray-400" 
+        placeholder="Task Details..." 
+        name="details" 
+        rows="4"
+        required
+      ></textarea>
+      <input 
+        class="mt-4 bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-md cursor-pointer transition-all" 
+        type="submit" 
+        value="Create Task"
+      />
+    </form>
+
+    <!-- Tasks Section -->
+    <div class="tasks grid md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-5">
+      <% if (files.length > 0) { %>
+        <% files.forEach(function(value){ %>
+          <div class="task bg-zinc-800 p-5 rounded-xl shadow-md">
+            <h2 class="text-2xl font-semibold truncate"><%= value %></h2>
+
+            <div class="flex justify-between items-center mt-3">
+              <a 
+                class="text-blue-400 hover:text-blue-500 transition" 
+                href="/file/<%= value %>"
+              >View</a>
+
+              <div class="flex gap-3">
+                <a 
+                  class="text-yellow-500 hover:text-yellow-600 transition" 
+                  href="/edit/<%= value %>"
+                >Rename</a>
+                
+                <a 
+                  class="text-red-500 hover:text-red-600 transition" 
+                  href="/delete/<%= value %>"
+                  onclick="return confirm('Are you sure you want to delete this task?');"
+                >Delete</a>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <div class="col-span-full text-center text-gray-400 py-20 bg-zinc-800 rounded-xl">
+          <h2 class="text-2xl mb-2">No tasks yet 📭</h2>
+          <p>Create your first task using the form above!</p>
+        </div>
+      <% } %>
+    </div>
+
+  </div>
+
+</body>
+</html>
